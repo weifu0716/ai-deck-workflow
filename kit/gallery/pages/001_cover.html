@@ -1,17 +1,31 @@
 <!--
   頁型：封面（cover）　畫面字數上限：100（不含頁腳）
-  什麼時候用：每份第一頁。
-  可改的地方：.who 作者或性質｜h1 標題（一行 ≤6 字）｜.sub 規模一句｜.track 章節或步驟軌道（≤8 格，left 平均分）。
-  右邊是主圖形（sprite 的 #dial）＋紅針（--a 角度）；想用照片：刪 .dial，改放 <div class="bg" style="background-image:url(img/你的圖.jpg)"></div>。
+  什麼時候用：每份第一頁。dark 或 light 都可以（這份用 light）。
+  可改的地方：.who 作者或性質｜h1 標題（每行 ≤4～6 字）｜.sub 規模一句｜.track 章節或步驟軌道（≤8 格，left 平均分）。
+  右邊 .art 是主圖形槽：畫這份簡報自己的主圖形（本頁＝一張灰色草稿，只有一格被圈起來上色）。
+  想用照片：.art 改成 <div class="bg" style="background-image:url(img/你的圖.jpg)"></div><div class="shade"></div>（深底版）。
   通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
 -->
-<section class="slide t-cover dark" data-type="cover" data-foot="" style="--a:300deg">
-  <div class="dial"><svg viewBox="0 0 1000 1000"><use href="#dial" width="1000" height="1000"/></svg><i class="needle"></i><i class="hub"></i></div>
-  <div class="shade"></div>
+<section class="slide t-cover light" data-type="cover" data-foot="">
+  <div class="art"><svg viewBox="0 0 760 660">
+    <!-- 後面一張：還是灰的 -->
+    <rect x="76" y="96" width="660" height="430" rx="18" style="fill:var(--paper2);stroke:var(--accentL);stroke-width:4"/>
+    <!-- 前面一張：灰色模板 -->
+    <rect x="24" y="44" width="660" height="430" rx="18" style="fill:#fff;stroke:var(--accent);stroke-width:4;stroke-dasharray:14 10"/>
+    <rect x="70" y="90" width="300" height="36" rx="10" style="fill:var(--accentL)"/>
+    <g style="stroke:var(--accentL);stroke-width:16;stroke-linecap:round"><line x1="70" y1="170" x2="600" y2="170"/><line x1="70" y1="208" x2="470" y2="208"/></g>
+    <rect x="70" y="256" width="168" height="160" rx="14" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8"/>
+    <rect x="270" y="256" width="168" height="160" rx="14" style="fill:var(--hot)"/>
+    <rect x="470" y="256" width="168" height="160" rx="14" style="fill:none;stroke:var(--accent);stroke-width:4;stroke-dasharray:10 8"/>
+    <!-- 手寫圈選：被點上顏色的那一格 -->
+    <svg class="scrib" x="226" y="226" width="256" height="222" viewBox="0 0 300 120" preserveAspectRatio="none" style="color:var(--ink)"><use href="#scrib-ring"/></svg>
+    <!-- 手寫底線 -->
+    <svg class="scrib" x="60" y="540" width="420" height="40" viewBox="0 0 300 30" preserveAspectRatio="none"><use href="#scrib-line"/></svg>
+  </svg></div>
   <div class="txt">
     <div class="who">ai-deck-workflow　示範簡報</div>
-    <h1>不平淡的簡報</h1>
-    <div class="sub"><b>5</b> 個做法<br>從抓靈魂到逐頁驗收</div>
+    <h1>不平淡<br>的簡報</h1>
+    <div class="sub">在灰色的模板上，<br>加<b>一抹</b>顏色的 5 個做法</div>
   </div>
   <div class="track">
     <div class="line"></div>

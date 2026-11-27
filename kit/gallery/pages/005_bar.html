@@ -1,7 +1,7 @@
 <!--
   頁型：圖解＋解讀頁（diagram/bar）　畫面字數上限：200（不含頁腳）
   什麼時候用：有大小、多少、比例要比（2～5 條）。under 版面：圖滿寬、解讀橫放在下面。
-  可改的地方：.row 一條：.lab（b 名稱＋span 一句）｜.fill --v＝長度百分比（全寬＝座標最大值）｜範圍用 .fill.range（--r＝實心到哪）｜超出座標用 .fill.over＋.val.in｜.axis 刻度。under 的解讀每點每行 ≤9 字。
+  可改的地方：.row 一條：.lab（b 名稱＋span 一句）｜.fill --v＝長度百分比（全寬＝座標最大值）｜範圍用 .fill.range（--r＝實心到哪）｜重點那條加 .hot｜超出座標用 .fill.over＋.val.in｜.axis 刻度。under 的解讀每點每行 ≤9 字。
   通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
 -->
 <section class="slide t-diagram light under" data-type="diagram" data-chart="bar" data-unit="看長度" data-foot="看長度">
@@ -13,7 +13,7 @@
     </div>
     <div class="row"><div class="lab"><b>小份</b><span>一個對話一手做</span></div><div class="track"><div class="fill range" style="--v:20;--r:55%"></div><div class="val" style="--v:20">十幾～二十頁</div></div></div>
     <div class="row"><div class="lab"><b>中份</b><span>會拖長就照大份</span></div><div class="track"><div class="fill range" style="--v:50;--r:60%"></div><div class="val" style="--v:50">30～50 頁</div></div></div>
-    <div class="row"><div class="lab"><b>大份</b><span>一章一個子對話</span></div><div class="track"><div class="fill ink over" style="--v:100"></div><div class="val in" style="--v:100">50 頁以上</div></div></div>
+    <div class="row"><div class="lab"><b>大份</b><span>一章一個子對話</span></div><div class="track"><div class="fill hot over" style="--v:100"></div><div class="val in" style="--v:100">50 頁以上</div></div></div>
   </div></div>
   <div class="read">
     <h3>怎麼看</h3>

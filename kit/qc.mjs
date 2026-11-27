@@ -41,7 +41,7 @@ const measure = (idx) => {
   const SR = S.getBoundingClientRect();
   const out = { chars: 0, text: '', min: 999, errs: [], warns: [] };
   const PUNCT = /[，。、；：！？「」『』（）《》—…・,.;:!?()\s]/g;
-  const skip = el => el.closest('.foot,.dial,[data-qc-skip],style,script');
+  const skip = el => el.closest('.foot,.art,[data-qc-skip],style,script');
   const isSvg = el => el instanceof SVGElement;
   const blockOf = el => { let e = el; while (e && e !== S) { if (isSvg(e)) return e.closest('text') || e; const st = getComputedStyle(e); if (!st.display.startsWith('inline') || st.position === 'absolute' || st.position === 'fixed') return e; e = e.parentElement; } return S; };
   const walker = document.createTreeWalker(S, NodeFilter.SHOW_TEXT);

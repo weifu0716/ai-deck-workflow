@@ -1,13 +1,24 @@
 <!--
   頁型：章節扉頁（chapter）　畫面字數上限：70（不含頁腳）
-  什麼時候用：每章第一頁。頁腳不放（data-foot=""）。
-  可改的地方：--a 指針角度＝章號÷總章數×360deg（共 5 章的第 1 章＝72deg）｜.num 章號｜h1 章名（≤2 行，每行 ≤9 字）｜.track 每單元一格、平均分 left，這章那格加 .on。
-  想用照片：刪 .dial，改放 <div class="bgimg" style="background-image:url(img/你的圖.jpg)"></div>（.shade 會自動變漸層，見 templates v2）。
+  什麼時候用：每章第一頁。頁腳不放（data-foot=""）。dark 或 light 都可以（這份用 light）。
+  可改的地方：.num 章號（<small> 小字）｜h1 章名（≤2 行，每行 ≤9 字）｜.track 每單元一格、平均分 left，這章那格加 .on。
+  右邊 .art 放主圖形（本頁＝五張灰色草稿卡，最上面那張被點上顏色＝這一章）。
+  想用照片：.art 改成 <div class="bgimg" style="background-image:url(img/你的圖.jpg)"></div><div class="shade"></div>（深底版，見 templates v2）。
   通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
 -->
-<section class="slide t-chapter dark" data-type="chapter" data-foot="" style="--a:72deg">
-  <div class="dial"><svg viewBox="0 0 1000 1000"><use href="#dial" width="1000" height="1000"/></svg><i class="needle"></i><i class="hub"></i></div>
-  <div class="shade"></div>
+<section class="slide t-chapter light" data-type="chapter" data-foot="">
+  <div class="art"><svg viewBox="0 0 700 660">
+    <g style="fill:#fff;stroke:var(--accent);stroke-width:4;stroke-dasharray:12 9">
+      <rect x="250" y="40" width="400" height="250" rx="16"/>
+      <rect x="200" y="110" width="400" height="250" rx="16"/>
+      <rect x="150" y="180" width="400" height="250" rx="16"/>
+      <rect x="100" y="250" width="400" height="250" rx="16"/>
+    </g>
+    <rect x="50" y="320" width="400" height="250" rx="16" style="fill:#fff;stroke:var(--ink);stroke-width:5"/>
+    <rect x="86" y="356" width="200" height="34" rx="10" style="fill:var(--hot)"/>
+    <g style="stroke:var(--accentL);stroke-width:14;stroke-linecap:round"><line x1="86" y1="430" x2="410" y2="430"/><line x1="86" y1="466" x2="360" y2="466"/><line x1="86" y1="502" x2="300" y2="502"/></g>
+    <svg class="scrib" x="40" y="600" width="420" height="40" viewBox="0 0 300 30" preserveAspectRatio="none"><use href="#scrib-line"/></svg>
+  </svg></div>
   <div class="txt">
     <div class="kicker">示範簡報｜用這套流程介紹它自己</div>
     <div class="num">01<small>全流程</small></div>

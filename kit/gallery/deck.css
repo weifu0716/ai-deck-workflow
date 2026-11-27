@@ -1,0 +1,132 @@
+/* =====================================================================
+   示範簡報「不平淡的簡報」的主題（覆寫 kit.css 的中性預設）
+   這份 deck.css 是從靈魂三行推出來的，不是挑喜歡的顏色：
+
+   1 核心靈魂：「平淡」是一張灰階的模板，「有靈魂」是在上面加的那一抹顏色。
+   2 視覺：米白紙底、炭灰文字；整份只有一個靈魂色——朱橘，只點在每一頁的重點。
+          反覆出現的動作＝「灰色草稿被點上顏色」：灰色虛線卡片裡只有一格上色、
+          灰的長條只有一條是朱橘、手寫感的圈選與底線。
+   3 跟上一份的差別：以亮底為主（深色頁只有 3 頁，用炭灰不用藍）；沒有錶盤、沒有金屬色；
+          封面、章節扉頁、封底的主圖形都是「被圈起來的草稿」。
+   ===================================================================== */
+:root{
+  --ink:#2F2E2B; --ink2:#3D3C38; --ink3:#262522;        /* 炭灰：文字、少數深色頁 */
+  --accent:#A19E95; --accentD:#6F6C64; --accentL:#D9D5CB; /* 草稿的灰：線框、編號、小標 */
+  --hot:#E4572E; --hotD:#C9441D;                         /* 靈魂色朱橘：一頁只點一處 */
+  --paper:#F7F4EE; --paper2:#ECE8DF;                     /* 米白紙 */
+  --grey:#5F5C55; --mute:#8E8A80;
+}
+
+/* 重點字：亮底用深一階的朱橘（小字也讀得清楚），深底用原色 */
+.light em{color:var(--hotD)} .dark em{color:var(--hot)}
+.eyebrow,.dark .eyebrow{color:var(--accentD)}
+.dark .eyebrow{color:var(--accent)}
+.ico,.light .ico{color:var(--accentD)}
+.dark .ico{color:var(--accent)}
+
+/* 編號圓：灰色草稿風；只有 .red 是朱橘 */
+.badge{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 3px var(--accent)}
+.badge.ink{background:var(--ink);color:#fff;box-shadow:none}
+.badge.red{background:var(--hot);color:#fff;box-shadow:none}
+.dark .badge{background:var(--ink2);color:#fff}
+
+/* 灰色虛線＝還沒點上顏色的草稿 */
+.wf{border:3px dashed var(--accent)}
+
+/* ---------- 封面、章節扉頁、封底：草稿被圈起來 ---------- */
+.t-cover .txt{top:170px}
+.t-cover h1{font-size:184px;line-height:1.06;margin-top:34px}
+.t-cover .sub{margin-top:36px;font-size:42px}
+.t-chapter .num{color:transparent;-webkit-text-stroke:5px var(--ink);font-size:320px}
+.t-chapter .num small{color:var(--hotD);-webkit-text-stroke:0}
+.t-back .q{font-size:92px}
+
+/* ---------- 觀念頁 ---------- */
+.t-concept .big em{color:var(--ink)}
+.t-concept .big em::after{background:var(--hot);opacity:.42;height:26px;bottom:4px;left:-6px;right:-6px;border-radius:14px 6px 16px 8px;transform:rotate(-1.5deg)}
+.t-concept .rule{background:var(--accentL)}
+.t-concept .panel{background:var(--paper2);color:var(--ink);border-left:3px dashed var(--accent)}
+.t-concept .panel .lab{color:var(--accentD)}
+.t-concept .panel .mflow .dot{background:var(--paper);border:3px dashed var(--accent)}
+.t-concept .panel .mflow .dot .ico{color:var(--accentD)}
+.t-concept .panel .mflow li.on .dot{border:4px solid var(--hot)}
+.t-concept .panel .mflow li.on .dot .ico{color:var(--hot)}
+.t-concept .panel .mflow li:not(:last-child) .dot::after{background:var(--accentL)}
+.t-concept .panel .mflow span{color:var(--grey)}
+.t-concept.solo .art{background:transparent;border:4px dashed var(--accent)}
+.t-concept.solo .art .ico{color:var(--accentD)}
+
+/* ---------- 圖解頁 ---------- */
+.t-diagram .read{background:#fff;box-shadow:inset 0 0 0 3px var(--paper2)}
+.t-diagram .read h3::before{background:var(--accent)}
+.t-diagram .pt .badge{background:var(--ink);color:#fff;box-shadow:none}
+.t-diagram .so{background:var(--ink)}
+.t-diagram .so b{color:var(--accentL)}
+/* 流程：灰色線框節點，只有一格上色 */
+.flow .node{background:#fff;color:var(--ink);border:3px dashed var(--accent)}
+.flow .node span{color:var(--grey)}
+.flow .node .ico{color:var(--accentD)}
+.flow .node.on{border:5px solid var(--hot)}
+.flow .node.on .ico,.flow .node.on b{color:var(--hotD)}
+.flow .arr{color:var(--accent)}
+.loopback{border-color:var(--accent)}
+.loopback::before{border-bottom-color:var(--accent)}
+.loopback .pill{border-color:var(--accent)}
+.chip{background:var(--paper2)}
+.chips .lab{color:var(--accentD)}
+/* 矩陣：四格灰色線框，被圈起來的那格上色 */
+.mx .ax{background:transparent;color:var(--accentD)}
+.mx .ax.top{border-bottom-color:var(--accentL)} .mx .ax.side{border-right-color:var(--accentL)}
+.mx .cell{background:#fff;border:3px dashed var(--accent)}
+.mx .cell.hot{background:var(--hot);border:3px solid var(--hot);color:#fff}
+.mx .cell.hot span{color:#fff}
+.mx .cell .scrib{position:absolute;left:-26px;top:-22px;width:calc(100% + 52px);height:calc(100% + 44px);color:var(--ink)}
+/* 長條：灰的長條只有一條是朱橘 */
+.bars .fill{background:var(--accentL)}
+.bars .fill.range{background:linear-gradient(90deg,var(--accent) 0 var(--r,80%),var(--accentL) var(--r,80%))}
+.bars .fill.hot{background:var(--hot)}
+.bars .axis i{border-left-color:color-mix(in srgb,var(--ink) 14%,transparent)}
+/* 因果 */
+.cz .c{background:#fff;border:3px dashed var(--accent)}
+.cz .mid{background:var(--accentL)}
+.light .cz .res{border-color:var(--hot);color:var(--hotD)} .light .cz .res b{color:var(--hotD)}
+/* 對照表 */
+.cmp .hd.a{background:transparent;box-shadow:inset 0 0 0 3px var(--accentL);color:var(--grey)}
+.cmp .hd.b{background:var(--ink)}
+.cmp .a{background:transparent}
+.cmp .k{color:var(--accentD)}
+.cmp .b.last{color:var(--hotD)}
+
+/* ---------- 數字頁 ---------- */
+.t-numbers .n{border-top-color:var(--accentL)}
+.t-numbers .n.hero{border-top-color:var(--hot)}
+.t-numbers .n .k,.t-numbers.light .n .k{color:var(--accentD)}
+.t-numbers.light .n.hero .v{color:var(--hotD)}
+.t-numbers.light.has-viz .viz.ratio .track{background:var(--paper2)}
+.t-numbers.light.has-viz .viz.ratio .track i{background:var(--accent)}
+.t-numbers.has-viz .n.hero .viz.ratio .track i{background:var(--hot)}
+.t-numbers.light .note{background:#fff;box-shadow:inset 0 0 0 3px var(--paper2)}
+.t-numbers.light .note b{color:var(--ink)}
+
+/* ---------- 案例（深色頁）、前後對照 ---------- */
+.t-case .stat{border-left-color:var(--accent)}
+.t-case .band{background:var(--ink3)}
+.t-case .band .lab,.t-case .arr{color:var(--accent)}
+.t-case .step b{color:var(--hot)}
+.t-case .badge.o{background:transparent;box-shadow:inset 0 0 0 3px var(--accent);color:var(--accentL)}
+.t-ba .before{background:transparent;border:3px dashed var(--accent)}
+.t-ba .before .tag{background:var(--paper2)}
+.t-ba .after{background:#fff;box-shadow:inset 0 0 0 5px var(--hot)}
+.t-ba .after .ico{color:var(--hot)}
+.t-ba .mid,.t-ba .mid span{color:var(--accentD)}
+.t-ba .tip .ico{color:var(--accentD)} .t-ba .tip b{color:var(--ink)}
+
+/* ---------- 引言、小結（深色頁） ---------- */
+.t-quote .mark{color:var(--accent)}
+.t-quote .who{color:var(--accentL)}
+.t-quote .who::before{background:var(--accent)}
+.t-summary .card{background:var(--ink2);border-top-color:var(--accent)}
+.t-summary.packed .card .hd .nm{color:var(--accentL)}
+.t-summary.packed .card .ex{border-top-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.t-summary .take{background:var(--hot);color:#fff}
+.t-summary .take .lab{border-right-color:color-mix(in srgb,#fff 45%,transparent)}

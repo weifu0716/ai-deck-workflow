@@ -1,11 +1,21 @@
 <!--
   頁型：引言／金句頁（quote）　畫面字數上限：80（不含頁腳）
-  什麼時候用：原話、金句，一字不改。
-  可改的地方：.q ≤3 行×11 字，<em> 標關鍵詞｜.ctx 一句前因或例子｜.who 出處（不放時間碼、代號）｜.mark 引號與 .dial 是裝飾（data-qc-skip）。
+  什麼時候用：原話、金句，一字不改。dark 或 light 都可以。
+  可改的地方：.q ≤3 行×11 字，<em> 標關鍵詞｜.ctx 一句前因或例子｜.who 出處（不放時間碼、代號）｜.mark 引號是裝飾（data-qc-skip）｜.art 右側主圖形（本頁＝一排灰色色票，只有一格是朱橘、被圈起來）。
   通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
 -->
 <section class="slide t-quote dark" data-type="quote" data-unit="抓靈魂" data-foot="抓靈魂">
-  <div class="dial"><svg viewBox="0 0 1000 1000"><use href="#dial" width="1000" height="1000"/></svg></div>
+  <div class="art"><svg viewBox="0 0 420 800">
+    <g style="stroke:var(--ink3);stroke-width:4">
+      <rect x="110" y="20" width="200" height="96" rx="14" style="fill:#5A5853"/>
+      <rect x="110" y="140" width="200" height="96" rx="14" style="fill:#76736C"/>
+      <rect x="110" y="260" width="200" height="96" rx="14" style="fill:#94918A"/>
+      <rect x="110" y="380" width="200" height="96" rx="14" style="fill:var(--hot)"/>
+      <rect x="110" y="500" width="200" height="96" rx="14" style="fill:#B4B1A9"/>
+      <rect x="110" y="620" width="200" height="96" rx="14" style="fill:#D4D1C9"/>
+    </g>
+    <svg class="scrib" x="60" y="352" width="300" height="152" viewBox="0 0 300 120" preserveAspectRatio="none" style="color:#fff"><use href="#scrib-ring"/></svg>
+  </svg></div>
   <div class="mark" data-qc-skip aria-hidden="true">“</div>
   <div class="q">說不出「為什麼<br>是這個顏色」，<br>就是<em>還沒推導</em>。</div>
   <div class="ctx">例：心理學主題用冰山當隱喻，整份就用水色系；暖色只留給「人的溫度」。</div>

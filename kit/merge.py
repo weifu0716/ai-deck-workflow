@@ -11,7 +11,7 @@
 
 用法（Windows 用 py -3，Mac／Linux 用 python3）：
   python kit/merge.py merge.json --set   依各子專案現在的頁數，寫好每個 deck.json 的 deckTotal／pageStart
-                                          （頁碼和頁腳秒針才會跨章連續）→ 之後每個子專案要重 build 一次
+                                          （頁碼和頁腳進度條才會跨章連續）→ 之後每個子專案要重 build 一次
   python kit/merge.py merge.json         合併（各子專案要先 build 過，有 out/manifest.json）
 """
 import glob, io, json, os, sys

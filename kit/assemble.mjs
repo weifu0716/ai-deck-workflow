@@ -29,7 +29,7 @@ export function parsePage(proj, file) {
   };
 }
 
-// 頁腳：左邊單元名、右邊刻度尺＋紅秒針（位置＝頁數進度）＋頁碼。data-foot="" 就不放（封面、封底）
+// 頁腳：左邊單元名、右邊進度條（長度＝頁數進度）＋頁碼。data-foot="" 就不放（封面、封底）
 // 合併多章時（可選）：deck.json 設 deckTotal＝整份總頁數、pageStart＝本專案第一頁在整份的頁碼；
 // 一個專案拆在兩處（例如 06_／08_ 中間夾別章）時 pageStart 用物件 {"06_":118,"08_":167}，依檔名前綴分組各自起算
 export function globalNo(cfg, all, i) {

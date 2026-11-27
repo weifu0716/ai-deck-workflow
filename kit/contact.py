@@ -44,8 +44,8 @@ for no, start in enumerate(range(0, len(pages), per), 1):
         sheet.paste(im, (x, y))
         kind = p["type"] + ("/" + p["chart"] if p.get("chart") else "")
         lab = f'P{p["no"]:03d}  {kind}  {p.get("unit") or ""}'
-        d.rectangle([x, y + TH, x + TW, y + TH + LAB - 4], fill=(20, 33, 61) if p.get("tone") == "dark" else (244, 239, 230))
-        d.text((x + 10, y + TH + 7), lab, font=font, fill=(201, 162, 39) if p.get("tone") == "dark" else (20, 33, 61))
+        d.rectangle([x, y + TH, x + TW, y + TH + LAB - 4], fill=(45, 45, 45) if p.get("tone") == "dark" else (238, 238, 238))
+        d.text((x + 10, y + TH + 7), lab, font=font, fill=(255, 255, 255) if p.get("tone") == "dark" else (40, 40, 40))
     out = os.path.join(outdir, f"contact_{no:02d}.png")
     sheet.save(out)
     print("縮圖總覽", out)

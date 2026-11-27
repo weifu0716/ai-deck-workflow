@@ -1,7 +1,7 @@
 <!--
   頁型：案例故事頁（case）　畫面字數上限：160（不含頁腳）
   什麼時候用：一個真實發生過的案例（事件、做法、轉折）。一定要有物件插圖。
-  可改的地方：.big ≤2 行×9 字｜.stat 1～2 行（紅線引言）｜.ill 右上插圖：inline SVG（顏色用 style="fill:var(--brass)" 這種寫法，換主題會跟著變）或 <div class="ill"><img src="img/xxx.png"></div>；插圖還沒到用 .ph 佔位（templates v1）｜.band 三步 ①→②→③，最後一步可加 .wide。
+  可改的地方：.big ≤2 行×9 字｜.stat 1～2 行（紅線引言）｜.ill 右上插圖：inline SVG（顏色用 style="fill:var(--accent)" 這種寫法，換主題會跟著變）或 <div class="ill"><img src="img/xxx.png"></div>；插圖還沒到用 .ph 佔位（templates v1）｜.band 三步 ①→②→③，最後一步可加 .wide。
   通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
 -->
 <section class="slide t-case dark" data-type="case" data-unit="先做樣張" data-foot="先做樣張">
@@ -12,9 +12,9 @@
     <!-- 物件插圖：一疊長得一模一樣的投影片（同一個版型印了很多次） -->
     <defs>
       <g id="case-card">
-        <rect width="420" height="250" rx="16" style="fill:var(--ink2);stroke:var(--brass);stroke-width:5"/>
-        <rect x="30" y="30" width="230" height="26" rx="8" style="fill:var(--brass)"/>
-        <g style="stroke:var(--brassL);stroke-width:9;stroke-linecap:round"><line x1="30" y1="96" x2="380" y2="96"/><line x1="30" y1="134" x2="380" y2="134"/><line x1="30" y1="172" x2="330" y2="172"/><line x1="30" y1="210" x2="250" y2="210"/></g>
+        <rect width="420" height="250" rx="16" style="fill:var(--ink2);stroke:var(--accent);stroke-width:5"/>
+        <rect x="30" y="30" width="230" height="26" rx="8" style="fill:var(--accent)"/>
+        <g style="stroke:var(--accentL);stroke-width:9;stroke-linecap:round"><line x1="30" y1="96" x2="380" y2="96"/><line x1="30" y1="134" x2="380" y2="134"/><line x1="30" y1="172" x2="330" y2="172"/><line x1="30" y1="210" x2="250" y2="210"/></g>
       </g>
     </defs>
     <use href="#case-card" x="40" y="20" style="opacity:.45"/>
@@ -23,7 +23,7 @@
     <use href="#case-card" x="172" y="164" style="opacity:.9"/>
     <use href="#case-card" x="216" y="212"/>
     <text x="216" y="530" font-family="Deck Head, Noto Sans TC, sans-serif" font-weight="900" font-size="40" style="fill:#fff">每一頁，同一個版型</text>
-    <line x1="216" y1="556" x2="590" y2="556" style="stroke:var(--red);stroke-width:6;stroke-linecap:round"/>
+    <line x1="216" y1="556" x2="590" y2="556" style="stroke:var(--hot);stroke-width:6;stroke-linecap:round"/>
   </svg>
   <div class="band">
     <div class="lab">後來流程改成這樣</div>
