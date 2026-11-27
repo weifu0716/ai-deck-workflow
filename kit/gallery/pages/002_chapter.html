@@ -1,0 +1,24 @@
+<!--
+  頁型：章節扉頁（chapter）　畫面字數上限：70（不含頁腳）
+  什麼時候用：每章第一頁。頁腳不放（data-foot=""）。
+  可改的地方：--a 指針角度＝章號÷總章數×360deg（共 5 章的第 1 章＝72deg）｜.num 章號｜h1 章名（≤2 行，每行 ≤9 字）｜.track 每單元一格、平均分 left，這章那格加 .on。
+  想用照片：刪 .dial，改放 <div class="bgimg" style="background-image:url(img/你的圖.jpg)"></div>（.shade 會自動變漸層，見 templates v2）。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-chapter dark" data-type="chapter" data-foot="" style="--a:72deg">
+  <div class="dial"><svg viewBox="0 0 1000 1000"><use href="#dial" width="1000" height="1000"/></svg><i class="needle"></i><i class="hub"></i></div>
+  <div class="shade"></div>
+  <div class="txt">
+    <div class="kicker">示範簡報｜用這套流程介紹它自己</div>
+    <div class="num">01<small>全流程</small></div>
+    <h1>從抓靈魂到交付，<br>五個做法</h1>
+  </div>
+  <div class="track">
+    <div class="line"></div>
+    <div class="u on" style="left:0%"><i></i><b>01</b><span>抓靈魂</span></div>
+    <div class="u" style="left:20%"><i></i><b>02</b><span>看長度</span></div>
+    <div class="u" style="left:40%"><i></i><b>03</b><span>一頁一件事</span></div>
+    <div class="u" style="left:60%"><i></i><b>04</b><span>先做樣張</span></div>
+    <div class="u" style="left:80%"><i></i><b>05</b><span>逐頁驗收</span></div>
+  </div>
+</section>

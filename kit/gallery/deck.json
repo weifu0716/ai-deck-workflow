@@ -1,0 +1,9 @@
+{
+  "title": "示範簡報｜怎麼做一份不平淡的簡報",
+  "output": "示範_不平淡的簡報",
+  "pages": [
+    "001_cover", "002_chapter", "003_concept", "004_quote", "005_bar",
+    "006_flow", "007_concept_solo", "008_matrix", "009_numbers", "010_case",
+    "011_beforeafter", "012_cause", "013_compare", "014_summary", "015_back"
+  ]
+}

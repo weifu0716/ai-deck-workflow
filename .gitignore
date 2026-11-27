@@ -1,0 +1,24 @@
+# build 產物
+out/
+**/out/
+__pycache__/
+*.pyc
+node_modules/
+.venv/
+
+# 成品不進版控（太大，且常含個人內容）
+*.pdf
+*.pptx
+
+# 生圖測試與私人設定
+_test_image.png
+.env
+.env.*
+KIT_PATH.txt
+
+# docs 的示範縮圖要進版控
+!docs/
+!docs/*.png
+
+.DS_Store
+Thumbs.db

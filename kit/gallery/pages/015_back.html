@@ -1,0 +1,15 @@
+<!--
+  頁型：封底（back）　畫面字數上限：70（不含頁腳）
+  什麼時候用：整份最後一頁，一句收尾話。
+  可改的地方：.q 收尾話（原話就一字不改）｜.who 出處｜.end 一行說明。右邊是主圖形（sprite 的 #dial）；想用照片：刪 .dial，改放 <div class="bg" style="background-image:url(img/你的圖.jpg)"></div>。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-back dark" data-type="back" data-foot="">
+  <div class="dial"><svg viewBox="0 0 1000 1000"><use href="#dial" width="1000" height="1000"/></svg></div>
+  <div class="txt">
+    <div class="lab">這套流程的起點</div>
+    <div class="q">「做到上百頁也沒關係，<br>每一頁的<em>品質</em>要顧好。」</div>
+    <div class="who">第一位使用者看完樣張說的話</div>
+  </div>
+  <div class="end"><b>END</b>ai-deck-workflow 示範簡報</div>
+</section>

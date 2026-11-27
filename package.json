@@ -1,0 +1,11 @@
+{
+  "name": "ai-deck-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Claude Code workflow for making non-boring slide decks: soul first, page types, sample pages, page-by-page QC, PDF + image PPTX.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "playwright": "^1.62.0"
+  }
+}

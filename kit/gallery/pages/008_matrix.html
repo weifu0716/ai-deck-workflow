@@ -1,0 +1,30 @@
+<!--
+  頁型：圖解＋解讀頁（diagram/matrix）　畫面字數上限：200（不含頁腳）
+  什麼時候用：兩個維度把東西分四格。
+  可改的地方：.ax.top 上軸兩格｜.ax.v.side 左軸兩格｜.cell 四格（b 名稱 ≤6 字，span 例子 ≤2 行）｜重點格加 .hot（深底）或 .warm（強調色框）｜①②③ 用 <i class="badge abs"> 放在軸或格上，跟右邊解讀同號。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-diagram light side" data-type="diagram" data-chart="matrix" data-unit="一頁一件事" data-foot="一頁一件事">
+  <div class="eyebrow">一頁一件事｜選圖</div>
+  <h2 class="title">這頁畫什麼？先看內容的關係</h2>
+  <div class="area">
+    <div class="mx">
+      <div class="corner"></div>
+      <div class="ax top">有方向<i class="badge abs" style="left:-14px;top:-16px">2</i></div>
+      <div class="ax top">沒有方向</div>
+      <div class="ax v side">多樣<i class="badge abs" style="left:-16px;top:-14px">1</i></div>
+      <div class="cell"><b>前後對照</b><span>以前→現在<br>錯→對</span></div>
+      <div class="cell"><b>對照表</b><span>逐項比<br>3～5 個面向</span></div>
+      <div class="ax v side">一件</div>
+      <div class="cell"><b>流程／因果</b><span>一步接一步<br>A 造成 B</span></div>
+      <div class="cell hot"><i class="badge red">3</i><b>大字觀念</b><span>只留一句<br>其他進講稿</span></div>
+    </div>
+  </div>
+  <div class="read">
+    <h3>怎麼看這張圖</h3>
+    <div class="pt"><i class="badge">1</i><div>左邊先分：<br>要比的有幾樣。</div></div>
+    <div class="pt"><i class="badge">2</i><div>上面再分：<br>中間有沒有時間或因果。</div></div>
+    <div class="pt"><i class="badge">3</i><div>都沒有，就是一句話，<br>用大字觀念頁。</div></div>
+    <div class="so"><b>所以呢</b>先選圖，再寫字；<br>整頁只有字是最後手段。</div>
+  </div>
+</section>

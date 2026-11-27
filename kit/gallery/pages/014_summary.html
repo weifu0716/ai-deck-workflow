@@ -1,0 +1,25 @@
+<!--
+  頁型：本章小結頁（summary）　畫面字數上限：170（不含頁腳）
+  什麼時候用：每章最後一頁。
+  緊湊版（預設用這個）：section 加 packed。.card 每單元一張（3～5 張），由上往下：
+    .hd（圖示＋.nm 單元名）｜.s 帶走句（大字，4 張卡每行 ≤7 字；5 張卡每行 ≤6 字，最多 3 行）｜.ex 一行例子（「例：」開頭，每行 ≤8 字×2 行，取本章頁面上已出現的例子，可省略）
+    .take 整章一句話帶走（≤18 字）。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-summary dark packed" data-type="summary" data-foot="小結">
+  <div class="eyebrow">小結</div>
+  <h2 class="title">五個做法，帶走這五句</h2>
+  <div class="cards">
+    <div class="card"><div class="hd"><svg class="ico"><use href="#i-bulb"/></svg><span class="nm">抓靈魂</span></div>
+      <span class="s">顏色從靈魂<br>推出來。</span><span class="ex">例：冰山→<br>水色系</span></div>
+    <div class="card"><div class="hd"><svg class="ico"><use href="#i-ruler"/></svg><span class="nm">看長度</span></div>
+      <span class="s">先算頁數，<br>再決定做法。</span><span class="ex">例：50 頁以上<br>一章一對話</span></div>
+    <div class="card"><div class="hd"><svg class="ico"><use href="#i-slides"/></svg><span class="nm">一頁一件事</span></div>
+      <span class="s">一頁只記<br>一句話。</span><span class="ex">例：細節進<br>備忘稿</span></div>
+    <div class="card"><div class="hd"><svg class="ico"><use href="#i-grid"/></svg><span class="nm">先做樣張</span></div>
+      <span class="s">四頁點頭，<br>才量產。</span><span class="ex">例：扉頁、觀念、<br>圖解、案例</span></div>
+    <div class="card"><div class="hd"><svg class="ico"><use href="#i-eye"/></svg><span class="nm">逐頁驗收</span></div>
+      <span class="s">PDF 沒看過<br>不准交。</span><span class="ex">例：qc 全綠<br>也要看</span></div>
+  </div>
+  <div class="take"><span class="lab">一句話</span><span class="t">先想清楚再做；做完，一頁一頁看。</span></div>
+</section>

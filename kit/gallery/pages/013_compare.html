@@ -1,0 +1,29 @@
+<!--
+  頁型：圖解＋解讀頁（diagram/compare）　畫面字數上限：260（不含頁腳）
+  什麼時候用：兩種做法、兩種角色逐項比（3～5 個面向）。
+  可改的地方：.cmp 三欄：.k 面向｜.a 對照組（淡）｜.b 主角（白底粗字）｜每格 ≤12 字一行｜最後一列三格加 .last｜表頭 .hd.a/.hd.b。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-diagram light side" data-type="diagram" data-chart="compare" data-unit="逐頁驗收" data-foot="逐頁驗收">
+  <div class="eyebrow">逐頁驗收｜分工</div>
+  <h2 class="title">qc 和眼睛，各管一半</h2>
+  <div class="area">
+    <div class="cmp">
+      <div class="corner"></div>
+      <div class="hd a">qc 程式<i class="badge abs" style="left:-14px;top:-16px">1</i></div>
+      <div class="hd b">親眼看<i class="badge abs" style="left:-14px;top:-16px">2</i></div>
+      <div class="k">字級</div><div class="a">每個字量到 px</div><div class="b">後排看得清楚嗎</div>
+      <div class="k">留白</div><div class="a">最大空白佔幾 %</div><div class="b">是構圖還是沒撐滿</div>
+      <div class="k">節奏</div><div class="a">連 3 頁同型就報</div><div class="b">翻起來有沒有起伏</div>
+      <div class="k">圖解</div><div class="a">有沒有解讀欄</div><div class="b">①②③ 對得上嗎</div>
+      <div class="k last"><i class="badge">3</i>過關</div><div class="a last">✗ 清零才能交</div><div class="b last">看過才算完成</div>
+    </div>
+  </div>
+  <div class="read">
+    <h3>怎麼看這張圖</h3>
+    <div class="pt"><i class="badge">1</i><div>中間是程式：<br>量得到的都交給它。</div></div>
+    <div class="pt"><i class="badge">2</i><div>右邊是人：看構圖、<br>節奏、圖文對不對。</div></div>
+    <div class="pt"><i class="badge">3</i><div>最後一列：<br>兩邊都過才算完成。</div></div>
+    <div class="so"><b>所以呢</b>qc 全綠不等於能交；<br>PDF 沒看過，不准交。</div>
+  </div>
+</section>

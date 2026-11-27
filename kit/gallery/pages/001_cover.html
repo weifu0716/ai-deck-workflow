@@ -1,0 +1,24 @@
+<!--
+  頁型：封面（cover）　畫面字數上限：100（不含頁腳）
+  什麼時候用：每份第一頁。
+  可改的地方：.who 作者或性質｜h1 標題（一行 ≤6 字）｜.sub 規模一句｜.track 章節或步驟軌道（≤8 格，left 平均分）。
+  右邊是主圖形（sprite 的 #dial）＋紅針（--a 角度）；想用照片：刪 .dial，改放 <div class="bg" style="background-image:url(img/你的圖.jpg)"></div>。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-cover dark" data-type="cover" data-foot="" style="--a:300deg">
+  <div class="dial"><svg viewBox="0 0 1000 1000"><use href="#dial" width="1000" height="1000"/></svg><i class="needle"></i><i class="hub"></i></div>
+  <div class="shade"></div>
+  <div class="txt">
+    <div class="who">ai-deck-workflow　示範簡報</div>
+    <h1>不平淡的簡報</h1>
+    <div class="sub"><b>5</b> 個做法<br>從抓靈魂到逐頁驗收</div>
+  </div>
+  <div class="track">
+    <div class="line"></div>
+    <div class="u" style="left:0%"><i></i><b>01</b><span>抓靈魂</span></div>
+    <div class="u" style="left:20%"><i></i><b>02</b><span>看長度</span></div>
+    <div class="u" style="left:40%"><i></i><b>03</b><span>一頁一件事</span></div>
+    <div class="u" style="left:60%"><i></i><b>04</b><span>先做樣張</span></div>
+    <div class="u" style="left:80%"><i></i><b>05</b><span>逐頁驗收</span></div>
+  </div>
+</section>

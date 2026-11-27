@@ -1,0 +1,23 @@
+<!--
+  變體：數字頁＋小圖解槽「對照兩條」（.viz.pair）。用在：一個數字有「之前／之後」「別人／我們」可以比的時候。內容是示意。
+  寫法：section 加 has-viz；每格 .n 最後放 <div class="viz pair">，兩個 .row（.l 標籤｜<i style="--w:xx%"> 長度｜<b> 值），重點那條加 .on。
+  對照兩條已經說清楚時 .d 可以省略。長度＝值÷兩者中較大的值，只畫比例。兩格不是先後關係時，.gap 留空。
+-->
+<section class="slide t-numbers dark has-viz" data-type="numbers" data-unit="範例" data-foot="範例">
+  <div class="eyebrow">數字頁＋對照兩條（示意：一份 100 頁的簡報）</div>
+  <h2 class="title">做法一改，重做的頁數和畫面字數都變少</h2>
+  <div class="nums">
+    <div class="n"><div class="k">方向錯了要重做</div><div class="v">4<small>頁</small></div>
+      <div class="viz pair">
+        <div class="row"><span class="l">做完才給看</span><i style="--w:100%"></i><b>100 頁</b></div>
+        <div class="row on"><span class="l">先交樣張</span><i style="--w:4%"></i><b>4 頁</b></div>
+      </div></div>
+    <div class="gap"></div>
+    <div class="n hero"><div class="k">一頁畫面的字數</div><div class="v">120<small>字內</small></div>
+      <div class="viz pair">
+        <div class="row"><span class="l">報告整段貼上</span><i style="--w:100%"></i><b>300 字</b></div>
+        <div class="row on"><span class="l">只留記住的一句</span><i style="--w:40%"></i><b>120 字</b></div>
+      </div></div>
+  </div>
+  <div class="note"><b>要說的</b>　放不下的字不是刪掉，是搬進講者備忘稿。</div>
+</section>

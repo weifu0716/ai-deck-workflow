@@ -1,0 +1,496 @@
+/* =====================================================================
+   ai-deck-workflow 頁型庫共用樣式
+   一頁 = 一個 <section class="slide t-頁型 dark|light">，1920×1080。
+   交付是 PDF＋PowerPoint 圖片版，這份 CSS 不做網頁導覽、不做 RWD。
+   規則：任何字 ≥24px；一句話以上的內文 ≥30px（qc.mjs 會量）。
+
+   ⚠ 主題變數（下面 :root 那一段）要從「這份簡報的核心靈魂」推出來，不要每份都用預設。
+     預設主題叫「碼錶」：墨藍底、黃銅線條、一根紅色秒針——意思是「每一頁都被量過」。
+     換主題時只改 :root 的顏色＋ sprite.svg 裡的 #dial（主圖形），其他規則不用動。
+     也可以不改這份，在專案資料夾放 deck.css 覆寫 :root（build 會自動載入）。
+   ===================================================================== */
+
+/* ---------- 字體 ----------
+   中文字用系統已安裝的字（依序找），找不到就回退到 Noto Sans TC／微軟正黑體／蘋方。
+   想要更好看：安裝 Noto Sans TC（標題 Black 900）與源泉圓體（內文），都是 SIL OFL 開源字型。
+   數字等寬字 JetBrains Mono（OFL）隨附在 assets/fonts/。 */
+@font-face{font-family:"Deck Head";font-weight:900;src:local("Noto Sans TC Black"),local("NotoSansTC-Black"),local("Noto Sans CJK TC Black"),local("NotoSansCJKtc-Black"),local("Microsoft JhengHei Bold"),local("MicrosoftJhengHeiBold"),local("PingFangTC-Semibold")}
+@font-face{font-family:"Deck Body";font-weight:400;src:local("GenSenRounded2 TW R"),local("GenSenRounded2TW-R"),local("GenSenRounded TW R"),local("GenSenRoundedTW-R"),local("Noto Sans TC Regular"),local("NotoSansTC-Regular"),local("Noto Sans CJK TC Regular"),local("Microsoft JhengHei"),local("MicrosoftJhengHeiRegular"),local("PingFangTC-Regular")}
+@font-face{font-family:"Deck Body";font-weight:700;src:local("GenSenRounded2 TW B"),local("GenSenRounded2TW-B"),local("GenSenRounded TW B"),local("GenSenRoundedTW-B"),local("Noto Sans TC Bold"),local("NotoSansTC-Bold"),local("Noto Sans CJK TC Bold"),local("Microsoft JhengHei Bold"),local("MicrosoftJhengHeiBold"),local("PingFangTC-Semibold")}
+@font-face{font-family:"Deck Mono";font-weight:400;src:url("assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Deck Mono";font-weight:800;src:url("assets/fonts/jetbrains-mono-latin-800-normal.woff2") format("woff2")}
+
+/* ---------- 主題變數（從簡報靈魂推出來；預設＝碼錶） ---------- */
+:root{
+  /* 深底與深色字：主色。預設墨藍＝錶盤的夜色 */
+  --ink:#14213D; --ink2:#1D2D52; --ink3:#0E1830;
+  /* 強調色：線條、編號、重點字。預設黃銅＝錶殼。brassD 是淺底上用的深一階、brassL 是深底上的淡字 */
+  --brass:#C9A227; --brassD:#8E7112; --brassL:#E9DDB4;
+  /* 唯一的警示色：一頁只用一處。預設秒針紅 */
+  --red:#C8102E;
+  /* 淺底：紙色 */
+  --paper:#F4EFE6; --paper2:#EAE2D3; --white:#FFFFFF;
+  /* 次要文字 */
+  --grey:#4A5468; --mute:#7A8090;
+  --head:"Deck Head","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --body:"Deck Body","GenSenRounded2 TW","Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;
+  --mono:"Deck Mono","JetBrains Mono",var(--body);
+  /* 主圖形：sprite.svg 的 #dial（章節扉頁、引言頁、封面、封底都會用到）。換主題時一起換 */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:var(--body)}
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;margin:0 auto 40px;
+  font-family:var(--body);font-size:32px;line-height:1.5}
+.light{background:var(--paper);color:var(--ink)}
+.dark{background:var(--ink);color:#fff}
+.h{font-family:var(--head);font-weight:900;letter-spacing:.01em}
+.mono{font-family:var(--mono);font-weight:800;letter-spacing:0}
+em,i{font-style:normal}
+.slide *{text-wrap:pretty}
+.title,.big,.q,h1,h2,h3,b{text-wrap:balance}
+.light em{color:var(--red)}  .dark em{color:var(--brass)}
+.ico{width:64px;height:64px;color:var(--brass);flex:none;display:block}
+.light .ico{color:var(--brassD)}
+
+/* 共用：頁眉小字、主標 */
+.eyebrow{position:absolute;left:120px;top:82px;font-size:30px;letter-spacing:.12em;color:var(--brassD)}
+.dark .eyebrow{color:var(--brass)}
+.title{position:absolute;left:120px;right:120px;top:128px;font-family:var(--head);font-weight:900;font-size:68px;line-height:1.2}
+
+/* 共用：①②③ 編號圓 */
+i.badge{font-style:normal}
+.badge{writing-mode:horizontal-tb;display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;
+  background:var(--brass);color:var(--ink);font-family:var(--mono);font-weight:800;font-size:28px;flex:none;line-height:1}
+.badge.o{background:transparent;border:3px solid var(--brass);color:var(--brass)}
+.badge.ink{background:var(--ink);color:#fff}
+.badge.red{background:var(--red);color:#fff}
+.badge.abs{position:absolute;z-index:3}
+
+/* 共用：頁腳（build 自動產生，頁面不用寫）。左：單元；右：刻度尺＋紅秒針＋頁碼 */
+.foot{position:absolute;left:120px;right:120px;bottom:38px;height:36px;display:flex;align-items:center;justify-content:space-between;
+  font-size:24px;letter-spacing:.08em;color:var(--mute)}
+.dark .foot{color:rgba(255,255,255,.55)}
+.foot .pg{display:flex;align-items:center;gap:20px}
+.foot .ticks{position:relative;width:240px;height:12px;opacity:.75;
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 12px)}
+.foot .ticks::after{content:"";position:absolute;left:var(--p,0%);top:-8px;width:4px;height:28px;border-radius:2px;background:var(--red);transform:translateX(-2px)}
+.foot b{font-family:var(--mono);font-weight:800;font-size:26px;letter-spacing:.04em;min-width:44px;text-align:right}
+.light .foot b{color:var(--ink)}
+.dark .foot b{color:#fff}
+
+/* 共用：插圖佔位（寫實插圖還沒畫好時用；qc 會警告、--final 會擋） */
+.ph{border:4px dashed var(--brass);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:40px;text-align:center;color:var(--brassD);background:color-mix(in srgb,var(--brass) 8%,transparent)}
+.dark .ph{color:var(--brass)}
+.ph::before{content:"插圖待補";font-family:var(--head);font-weight:900;font-size:40px}
+.ph span{font-size:30px;line-height:1.45;max-width:90%}
+.ill img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* =====================================================================
+   01 封面 t-cover（dark）
+   ===================================================================== */
+.t-cover .bg{position:absolute;right:-40px;top:0;width:1500px;height:1080px;background:center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.4) 24%,#000 58%)}
+.t-cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 0%,transparent) 55%,color-mix(in srgb,var(--ink) 94%,transparent) 80%,var(--ink) 100%)}
+.t-cover .txt{position:absolute;left:120px;top:150px}
+.t-cover .who{font-size:34px;color:var(--brass);letter-spacing:.14em}
+.t-cover h1{font-family:var(--head);font-weight:900;font-size:176px;line-height:1.08;margin:30px 0 26px -6px;text-shadow:0 4px 30px color-mix(in srgb,var(--ink) 70%,transparent)}
+.t-cover .sub{font-size:44px;line-height:1.4;color:#fff;text-shadow:0 2px 18px color-mix(in srgb,var(--ink) 90%,transparent)}
+.t-cover .sub b{font-family:var(--mono);font-weight:800;color:var(--brass)}
+.t-cover .track{position:absolute;left:120px;right:120px;bottom:96px;height:120px}
+.t-cover .track .line{position:absolute;left:0;right:0;top:20px;height:3px;background:color-mix(in srgb,var(--brass) 60%,transparent)}
+.t-cover .track .u{position:absolute;top:0;width:12.5%}
+.t-cover .track .u i{display:block;width:3px;height:24px;background:var(--brass);position:relative;top:9px}
+.t-cover .track .u b{display:block;margin-top:24px;font-family:var(--mono);font-weight:800;font-size:28px;color:var(--brass)}
+.t-cover .track .u span{display:block;font-size:26px;color:rgba(255,255,255,.78);margin-top:2px;letter-spacing:.04em}
+
+/* =====================================================================
+   02 章節扉頁 t-chapter（dark）：大章號＋碼錶刻度盤（紅針指這章）＋單元軌道
+   紅針角度：第 n 章、共 N 章 → section 設 style="--a:(n÷N×360)deg"，0deg＝指向頂端 60、順時針。
+   例：共 8 章 → 第 1 章 45deg（指 7.5 分）、第 2 章 90deg（指 15）、第 4 章 180deg（指 30）、第 8 章 360deg（指 60）。
+   紅針長度 29%＝刻度盤半徑的 58%，停在內圈（r=300）裡面，不會蓋到 15／30／45／60 這些刻度數字。
+   ===================================================================== */
+.t-chapter .dial{position:absolute;left:1060px;top:40px;width:780px;height:780px;color:var(--brass)}
+.t-chapter .dial svg{width:100%;height:100%;display:block}
+.t-chapter .needle{position:absolute;left:50%;top:50%;width:10px;height:29%;margin-left:-5px;border-radius:5px;background:var(--red);
+  transform-origin:50% 100%;transform:translateY(-100%) rotate(var(--a,0deg))}
+.t-chapter .hub{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 10px var(--ink),0 0 0 14px var(--brass)}
+.t-chapter .bgimg{position:absolute;right:-60px;top:0;width:1600px;height:1080px;background:right center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 22%,#000 55%)}
+.t-chapter .shade{position:absolute;inset:0;pointer-events:none}
+.t-chapter .bgimg~.shade{background:linear-gradient(90deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 92%,transparent) 38%,color-mix(in srgb,var(--ink) 15%,transparent) 70%,color-mix(in srgb,var(--ink) 0%,transparent) 100%),linear-gradient(180deg,color-mix(in srgb,var(--ink) 0%,transparent) 60%,var(--ink) 92%)}
+.t-chapter .txt{position:absolute;left:120px;top:140px;width:1100px}
+.t-chapter .kicker{font-size:32px;color:var(--brass);letter-spacing:.12em}
+.t-chapter .num{font-family:var(--head);font-weight:900;font-size:300px;line-height:.9;color:var(--brass);margin:28px 0 10px -12px}
+.t-chapter .num small{font-family:var(--head);font-weight:900;font-size:60px;color:#fff;margin-left:30px;vertical-align:top;position:relative;top:40px;letter-spacing:.1em}
+.t-chapter h1{font-family:var(--head);font-weight:900;font-size:84px;line-height:1.22}
+.t-chapter .track{position:absolute;left:120px;right:120px;bottom:104px;height:130px}
+.t-chapter .track .line{position:absolute;left:0;right:0;top:28px;height:3px;background:color-mix(in srgb,var(--brass) 55%,transparent)}
+.t-chapter .track .u{position:absolute;top:0}
+.t-chapter .track .u i{display:block;width:3px;height:30px;background:var(--brass);position:relative;top:14px}
+.t-chapter .track .u b{display:block;margin-top:34px;font-family:var(--mono);font-weight:800;font-size:30px;color:var(--brass)}
+.t-chapter .track .u span{display:block;font-size:30px;color:rgba(255,255,255,.78);margin-top:2px}
+.t-chapter .track .u.on i{background:var(--red);width:8px;height:58px;top:0;border-radius:4px;left:-2px;margin-bottom:-28px}
+.t-chapter .track .u.on b,.t-chapter .track .u.on span{color:#fff}
+
+/* =====================================================================
+   03 大字觀念頁 t-concept（light）
+   有右側深色例子欄：加 class "panelled"；沒有就是 "solo"（右邊放大圖示）
+   ===================================================================== */
+.t-concept .left{position:absolute;left:120px;top:0;bottom:40px;width:1140px;display:flex;flex-direction:column;justify-content:center}
+.t-concept .left .eyebrow{position:static;margin-bottom:46px}
+.t-concept .big{font-family:var(--head);font-weight:900;font-size:124px;line-height:1.24;position:relative;z-index:0}
+.t-concept .big em{position:relative}
+.t-concept .big em::after{content:"";position:absolute;left:4px;right:4px;bottom:8px;height:16px;background:var(--brass);opacity:.35;z-index:-1}
+.t-concept .tail{font-size:44px;margin-top:48px;line-height:1.5}
+.t-concept .tail b{font-family:var(--head);font-weight:900}
+.t-concept .rule{width:120px;height:4px;background:var(--brass);margin:46px 0 34px}
+.t-concept .aside{font-size:36px;line-height:1.55;color:var(--grey)}
+.t-concept .panel{position:absolute;right:0;top:0;bottom:0;width:600px;background:var(--ink);color:#fff;padding:0 76px 40px;display:flex;flex-direction:column;justify-content:center}
+.t-concept .panel .lab{font-size:30px;color:var(--brass);letter-spacing:.12em}
+.t-concept .panel .ico{width:150px;height:150px;margin:30px 0 16px -6px;color:var(--brass)}
+.t-concept .ex{margin-top:18px}
+.t-concept .ex b{display:block;font-family:var(--head);font-weight:900;font-size:52px;line-height:1.25}
+.t-concept .ex span{display:block;font-size:36px;color:rgba(255,255,255,.8);margin-top:8px;line-height:1.45}
+.t-concept .ex+.ex{margin-top:56px;padding-top:50px;border-top:2px solid color-mix(in srgb,var(--brass) 40%,transparent)}
+.t-concept .plist{list-style:none;margin-top:34px}
+.t-concept .plist li{display:flex;align-items:center;gap:22px;font-size:36px;line-height:1.3;padding:18px 0;border-bottom:2px solid color-mix(in srgb,var(--brass) 25%,transparent)}
+.t-concept .plist li:last-child{border-bottom:0}
+.t-concept .plist li i{font-style:normal;font-family:var(--mono);font-weight:800;color:var(--brass);font-size:32px;width:40px}
+.t-concept.panelled .foot{right:720px}
+.t-concept.solo .left{width:1180px}
+.t-concept.solo .art{position:absolute;right:120px;top:50%;width:430px;height:430px;margin-top:-250px;border-radius:50%;
+  background:var(--paper2);display:flex;align-items:center;justify-content:center}
+.t-concept.solo .art .ico{width:250px;height:250px;color:var(--brassD)}
+.t-concept.solo .art .cap{position:absolute;left:0;right:0;top:100%;margin-top:28px;text-align:center;font-size:30px;color:var(--grey)}
+
+/* =====================================================================
+   04 圖解＋解讀頁 t-diagram（light，也可 dark）
+   版面二選一：side（圖在左 1060 寬、解讀欄在右）／under（圖滿寬、解讀橫在下）
+   圖的種類用 data-chart：flow 流程｜compare 對照｜matrix 矩陣｜cause 因果｜bar 長條比例
+   ===================================================================== */
+.t-diagram .area{position:absolute;left:120px;top:268px;width:1060px;height:690px}
+.t-diagram .read{position:absolute;left:1240px;top:268px;width:560px;height:690px;background:#fff;border-radius:20px;
+  padding:44px 40px 0;display:flex;flex-direction:column;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 6%,transparent)}
+.t-diagram .read h3{font-family:var(--head);font-weight:900;font-size:36px;margin-bottom:28px;display:flex;align-items:center;gap:14px}
+.t-diagram .read h3::before{content:"";width:10px;height:36px;background:var(--brass);border-radius:5px}
+.t-diagram .pt{display:flex;gap:18px;margin-bottom:24px;font-size:31px;line-height:1.45}
+.t-diagram .pt .badge{width:46px;height:46px;font-size:26px;background:var(--ink);color:#fff;margin-top:1px}
+.t-diagram .so{margin:auto -40px 0;background:var(--ink);color:#fff;border-radius:0 0 20px 20px;padding:26px 40px 30px;font-size:33px;line-height:1.4}
+.t-diagram .so b{display:block;color:var(--brass);font-family:var(--head);font-weight:900;font-size:30px;letter-spacing:.1em;margin-bottom:6px}
+.t-diagram.dark .read{background:var(--ink2);box-shadow:none}
+.t-diagram.dark .pt .badge{background:var(--brass);color:var(--ink)}
+.t-diagram.dark .so{background:var(--brass);color:var(--ink)}
+.t-diagram.dark .so b{color:var(--ink)}
+/* under 版面 */
+.t-diagram.under .area{left:120px;top:260px;width:1680px;height:500px}
+.t-diagram.under .read{left:120px;top:790px;width:1680px;height:200px;padding:0 0 0 40px;flex-direction:row;align-items:center;gap:34px}
+.t-diagram.under .read h3{writing-mode:vertical-rl;margin:0;font-size:32px;letter-spacing:.08em;flex:none}
+.t-diagram.under .read h3::before{width:36px;height:10px}
+.t-diagram.under .pt{flex:1;margin:0;font-size:30px}
+.t-diagram.under .so{margin:0;align-self:stretch;width:430px;flex:none;border-radius:0 20px 20px 0;display:flex;flex-direction:column;justify-content:center}
+.t-diagram.under .foot{bottom:22px}
+
+/* --- flow 流程：.flow > .node + .arr + .node …；.loop 加回頭箭頭 --- */
+.flow{display:flex;align-items:stretch}
+.flow .node{flex:1;position:relative;background:var(--ink);color:#fff;border-radius:18px;padding:34px 28px 30px}
+.flow .node .badge{position:absolute;left:-14px;top:-14px}
+.flow .node .ico{width:72px;height:72px;color:var(--brass);margin-bottom:14px}
+.flow .node b{display:block;font-family:var(--head);font-weight:900;font-size:42px;line-height:1.25}
+.flow .node span{display:block;font-size:30px;line-height:1.4;color:var(--brassL);margin-top:12px}
+.flow .arr{flex:0 0 66px;display:flex;align-items:center;justify-content:center;color:var(--brass)}
+.flow .arr svg{width:46px;height:40px}
+.dark .flow .node{background:var(--ink2)}
+.loopback{position:relative;height:96px;border:5px solid var(--brass);border-top:0;border-radius:0 0 28px 28px;margin:0 var(--inset,155px)}
+.loopback::before{content:"";position:absolute;left:-15px;top:-6px;border:13px solid transparent;border-bottom:20px solid var(--brass);border-top:0}
+.loopback .pill{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);background:var(--paper);border:3px solid var(--brass);border-radius:30px;
+  padding:6px 30px;font-size:30px;white-space:nowrap;color:var(--ink)}
+.chips{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.chips .lab{font-size:28px;color:var(--brassD);letter-spacing:.1em;margin-right:6px}
+.chip{background:var(--paper2);border-radius:14px;padding:14px 26px;font-size:30px;line-height:1.3}
+.chip b{font-family:var(--head);font-weight:900}
+
+/* --- compare 對照表：.cmp（grid 三欄：面向｜A｜B），B 欄是主角 --- */
+.cmp{display:grid;grid-template-columns:190px 1fr 1fr;height:100%;grid-auto-rows:1fr;column-gap:0}
+.cmp>div{display:flex;align-items:center;padding:10px 26px;font-size:30px;line-height:1.38;border-bottom:2px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.cmp .hd{font-family:var(--head);font-weight:900;font-size:40px;justify-content:center;border-bottom:0;border-radius:18px 18px 0 0}
+.cmp .hd.a{background:var(--paper2);color:var(--grey)}
+.cmp .hd.b{background:var(--ink);color:#fff}
+.cmp .k{font-family:var(--head);font-weight:900;font-size:34px;color:var(--brassD);padding-left:4px;gap:14px}
+.cmp .a{background:color-mix(in srgb,var(--paper2) 55%,transparent);color:var(--grey)}
+.cmp .b{background:#fff;color:var(--ink);font-weight:700}
+.cmp .corner{border-bottom:0}
+.cmp .last{border-bottom:0}
+.cmp .a.last{border-radius:0 0 0 18px}.cmp .b.last{border-radius:0 0 18px 0}
+
+/* --- matrix 2×2：.mx（左軸＋上軸＋四格）；重點格加 .hot --- */
+.mx{display:grid;grid-template-columns:96px 1fr 1fr;grid-template-rows:76px 1fr 1fr;gap:18px;height:100%}
+.mx .ax{display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:900;font-size:34px;color:var(--brassD);
+  background:var(--paper2);border-radius:14px}
+.mx .ax.v{writing-mode:vertical-rl;letter-spacing:.2em}
+.mx .ax.top{border-bottom:5px solid var(--brass)}
+.mx .ax.side{border-right:5px solid var(--brass)}
+.mx .cell{position:relative;background:#fff;border-radius:18px;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.mx .cell b{font-family:var(--head);font-weight:900;font-size:46px;line-height:1.2}
+.mx .cell span{font-size:32px;line-height:1.45;color:var(--grey)}
+.mx .cell .badge{position:absolute;right:22px;top:22px}
+.mx .cell.hot{background:var(--ink);color:#fff}
+.mx .cell.hot span{color:var(--brassL)}
+.mx .cell.warm{box-shadow:inset 0 0 0 4px var(--brass)}
+.mx .corner{background:transparent}
+
+/* --- cause 因果鏈：.cz（絕對座標，三原因→中間→結果；連線用 svg.wires） --- */
+.cz{position:relative;width:100%;height:100%}
+.cz .box{position:absolute;border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center}
+.cz .box b{font-family:var(--head);font-weight:900;font-size:38px;line-height:1.25}
+.cz .box span{font-size:28px;line-height:1.4;margin-top:6px}
+.cz .c{left:0;width:360px;height:180px;background:#fff;color:var(--ink)}
+.cz .c span{color:var(--grey)}
+.cz .mid{left:450px;width:250px;background:var(--brass);color:var(--ink)}
+.cz .res{left:790px;width:270px;background:transparent;border:5px solid var(--red);color:#fff}
+.cz .res b{color:#fff}
+.light .cz .res{color:var(--red)} .light .cz .res b{color:var(--red)}
+.cz .lab{position:absolute;font-size:26px;letter-spacing:.1em;color:var(--brass)}
+.light .cz .lab{color:var(--brassD)}
+.cz svg.wires{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.dark .cz .c{background:var(--ink2);color:#fff}
+.dark .cz .c span{color:var(--brassL)}
+
+/* --- bar 長條比例：.bars > .row（.lab｜.track>.fill｜.val）；用 --v（0–100）定長度 --- */
+.bars{display:flex;flex-direction:column;justify-content:space-between;height:100%;position:relative;padding-bottom:50px}
+.bars .row{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:30px;position:relative;z-index:1}
+.bars .lab b{display:block;font-family:var(--head);font-weight:900;font-size:40px;line-height:1.2}
+.bars .lab span{display:block;font-size:28px;color:var(--grey);margin-top:2px}
+.bars .track{position:relative;height:72px}
+.bars .fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--v)*1%);background:var(--brass);border-radius:0 12px 12px 0;
+  display:flex;align-items:center;justify-content:flex-end;padding-right:22px}
+.bars .fill.ink{background:var(--ink)}
+.bars .fill.range{background:linear-gradient(90deg,var(--brass) 0 var(--r,80%),color-mix(in srgb,var(--brass) 40%,transparent) var(--r,80%))}
+.bars .fill.over{border-radius:0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.bars .val{position:absolute;left:calc(var(--v)*1% + 24px);top:50%;transform:translateY(-50%);font-family:var(--head);font-weight:900;font-size:44px;white-space:nowrap}
+.bars .val small{font-family:var(--body);font-weight:400;font-size:30px;margin-left:6px}
+.bars .val.in{left:auto;right:calc(100% - var(--v)*1% + 24px);color:#fff}
+.bars .axis{position:absolute;left:360px;right:0;bottom:0;top:0;pointer-events:none}
+.bars .axis i{position:absolute;top:0;bottom:44px;width:0;border-left:2px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.bars .axis i span{position:absolute;bottom:-44px;left:0;transform:translateX(-50%);font-family:var(--mono);font-weight:400;font-size:24px;color:var(--mute);white-space:nowrap}
+
+/* =====================================================================
+   05 案例故事頁 t-case（dark）：大句＋一段話＋右側物件插圖＋下方三步
+   ===================================================================== */
+.t-case .eyebrow{top:104px}
+.t-case .big{position:absolute;left:120px;top:176px;width:1020px;font-family:var(--head);font-weight:900;font-size:96px;line-height:1.28}
+.t-case .stat{position:absolute;left:120px;top:520px;width:960px;font-size:36px;line-height:1.5;color:rgba(255,255,255,.8);border-left:6px solid var(--red);padding-left:30px}
+.t-case .ill{position:absolute;left:1150px;top:70px;width:680px;height:600px}
+.t-case .ill.ph{left:1190px;top:120px;width:620px;height:520px}
+.t-case .band{position:absolute;left:0;right:0;bottom:0;height:350px;background:var(--ink3);padding:52px 120px 0}
+.t-case .band .lab{font-size:30px;color:var(--brass);letter-spacing:.12em;margin-bottom:28px}
+.t-case .steps{display:flex;align-items:flex-start}
+.t-case .step{flex:1;display:flex;gap:20px;font-size:36px;line-height:1.4}
+.t-case .step.wide{flex:1.45}
+.t-case .step .badge{width:52px;height:52px;margin-top:2px}
+.t-case .step b{font-family:var(--head);font-weight:900;color:var(--brass)}
+.t-case .arr{flex:0 0 100px;height:52px;display:flex;align-items:center;justify-content:center;color:var(--brass);font-size:44px}
+.t-case .foot{bottom:30px}
+
+/* =====================================================================
+   06 數字頁 t-numbers（dark 或 light）：1～3 個大數字
+   ===================================================================== */
+.t-numbers .title{top:130px}
+.t-numbers .nums{position:absolute;left:120px;right:120px;top:330px;height:440px;display:flex;align-items:stretch}
+.t-numbers .n{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:20px;border-top:4px solid var(--brass)}
+.t-numbers .n .k{font-size:32px;letter-spacing:.08em;color:var(--brass)}
+.t-numbers.light .n .k{color:var(--brassD)}
+.t-numbers .n .v{font-family:var(--head);font-weight:900;font-size:210px;line-height:1;margin-top:26px;letter-spacing:-.01em;white-space:nowrap}
+.t-numbers .n .v small{font-family:var(--head);font-weight:900;font-size:56px;letter-spacing:0;margin-left:14px}
+.t-numbers .n .d{font-size:32px;line-height:1.45;margin-top:44px;color:rgba(255,255,255,.78)}
+.t-numbers.light .n .d{color:var(--grey)}
+.t-numbers .n.hero .v{color:var(--brass)}
+.t-numbers .n.hero{border-top-color:var(--red);flex:1.5}
+.t-numbers .gap{flex:0 0 120px;display:flex;align-items:flex-start;justify-content:center;padding-top:150px;color:var(--brass)}
+.t-numbers .gap svg{width:64px;height:56px}
+.t-numbers .note{position:absolute;left:120px;right:120px;bottom:120px;font-size:34px;line-height:1.5;padding:26px 34px;border-radius:16px;background:rgba(255,255,255,.06)}
+.t-numbers.light .note{background:var(--paper2)}
+.t-numbers .note b{font-family:var(--head);font-weight:900;color:var(--brass)}
+.t-numbers.light .note b{color:var(--brassD)}
+/* 只有一個數字：數字在左、說明在右 */
+.t-numbers.one .nums{top:290px;height:500px}
+.t-numbers.one .n{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;column-gap:90px;align-content:center;border-top:0;padding:0}
+.t-numbers.one .n .v{grid-row:1/3;grid-column:1;align-self:center;font-size:360px;margin:0}
+.t-numbers.one .n .v small{font-size:80px}
+.t-numbers.one .n .k{grid-column:2;align-self:end;font-size:40px;border-left:6px solid var(--red);padding:0 0 10px 36px}
+.t-numbers.one .n .d{grid-column:2;align-self:start;font-size:40px;line-height:1.5;margin:0;padding:10px 0 0 36px;color:inherit;border-left:6px solid var(--red)}
+
+/* =====================================================================
+   07 引言／金句頁 t-quote（dark）：原話，畫面上只有這句
+   ===================================================================== */
+.t-quote .dial{position:absolute;left:1380px;top:50%;width:1000px;height:1000px;margin-top:-500px;color:var(--brass);opacity:.3}
+.t-quote .dial svg{width:100%;height:100%}
+.t-quote .mark{position:absolute;left:150px;top:40px;font-family:var(--head);font-weight:900;font-size:360px;line-height:1;color:var(--brass)}
+.t-quote .q{position:absolute;left:200px;top:290px;width:1180px;font-family:var(--head);font-weight:900;font-size:100px;line-height:1.36}
+.t-quote .who{position:absolute;left:200px;bottom:150px;display:flex;align-items:center;gap:24px;font-size:32px;color:var(--brass);letter-spacing:.06em}
+.t-quote .who::before{content:"";width:64px;height:6px;border-radius:3px;background:var(--red)}
+.t-quote .ctx{position:absolute;left:200px;bottom:216px;width:1180px;font-size:34px;line-height:1.5;color:rgba(255,255,255,.72)}
+
+/* =====================================================================
+   08 前後對照頁 t-ba（light）：以前 → 現在／錯 → 對
+   左右兩張卡：左上標籤、右上大圖示（或 .pic 插圖），下方一句粗體＋一句說明
+   ===================================================================== */
+.t-ba .pair{position:absolute;left:120px;right:120px;top:268px;height:560px;display:grid;grid-template-columns:1fr 150px 1fr}
+.t-ba .side{position:relative;border-radius:22px;padding:44px 50px 46px;display:flex;flex-direction:column;justify-content:flex-end}
+.t-ba .side .tag{position:absolute;left:50px;top:44px;font-family:var(--head);font-weight:900;font-size:32px;letter-spacing:.12em;padding:8px 24px;border-radius:10px}
+.t-ba .side .ico,.t-ba .side .pic{position:absolute;right:46px;top:40px;width:220px;height:220px}
+.t-ba .side b{font-family:var(--head);font-weight:900;font-size:56px;line-height:1.25}
+.t-ba .side p{font-size:36px;line-height:1.5;margin-top:18px}
+.t-ba .before{background:var(--paper2);color:var(--grey)}
+.t-ba .before .tag{background:color-mix(in srgb,var(--grey) 14%,transparent);color:var(--grey)}
+.t-ba .before .ico{color:var(--mute)}
+.t-ba .before b{color:var(--grey)}
+.t-ba .after{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 5px var(--brass)}
+.t-ba .after .tag{background:var(--ink);color:#fff}
+.t-ba .after .ico{color:var(--brassD)}
+.t-ba .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--brass)}
+.t-ba .mid svg{width:86px;height:70px}
+.t-ba .mid span{font-size:28px;color:var(--brassD);letter-spacing:.1em;font-family:var(--head);font-weight:900}
+.t-ba .tip{position:absolute;left:120px;right:120px;top:862px;display:flex;align-items:center;gap:24px;font-size:34px;line-height:1.45;color:var(--ink);
+  background:var(--paper2);border-radius:16px;padding:22px 34px}
+.t-ba .tip .ico{width:56px;height:56px}
+.t-ba .tip b{font-family:var(--head);font-weight:900;color:var(--brassD);flex:none}
+
+/* =====================================================================
+   09 本章小結頁 t-summary（dark）：每單元一張卡（編號＋名稱＋圖示＋一句），下方一句話帶走
+   ===================================================================== */
+.t-summary .cards{position:absolute;left:120px;right:120px;top:268px;height:500px;display:flex;gap:28px}
+.t-summary .card{flex:1;position:relative;background:var(--ink2);border-radius:20px;padding:36px 34px;display:flex;flex-direction:column;border-top:6px solid var(--brass)}
+.t-summary .card .no{font-family:var(--mono);font-weight:800;font-size:40px;color:var(--brass)}
+.t-summary .card .nm{font-family:var(--head);font-weight:900;font-size:42px;line-height:1.25;margin-top:6px}
+.t-summary .card .ico{width:92px;height:92px;margin:26px 0 22px;color:var(--brass)}
+.t-summary .card .s{font-size:34px;line-height:1.45;color:rgba(255,255,255,.88);margin-top:auto}
+.t-summary .take{position:absolute;left:120px;right:120px;top:810px;background:var(--brass);color:var(--ink);border-radius:20px;padding:28px 44px;
+  display:flex;align-items:center;gap:36px}
+.t-summary .take .lab{font-family:var(--head);font-weight:900;font-size:30px;letter-spacing:.12em;flex:none;padding-right:36px;border-right:3px solid color-mix(in srgb,var(--ink) 35%,transparent)}
+.t-summary .take .t{font-family:var(--head);font-weight:900;font-size:50px;line-height:1.3}
+.t-summary.light .card{background:#fff;color:var(--ink)}
+.t-summary.light .card .no{color:var(--brassD)}
+.t-summary.light .card .s{color:var(--grey)}
+
+/* =====================================================================
+   10 封底 t-back（dark）
+   ===================================================================== */
+.t-back .bg{position:absolute;right:-80px;top:0;width:1250px;height:1080px;background:center/cover no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 30%,#000 62%)}
+.t-back .txt{position:absolute;left:120px;top:0;bottom:0;width:1100px;display:flex;flex-direction:column;justify-content:center}
+.t-back .lab{font-size:30px;color:var(--brass);letter-spacing:.14em}
+.t-back .q{font-family:var(--head);font-weight:900;font-size:96px;line-height:1.3;margin:40px 0 36px}
+.t-back .who{font-size:32px;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:22px}
+.t-back .who::before{content:"";width:64px;height:6px;border-radius:3px;background:var(--red)}
+.t-back .end{position:absolute;left:120px;bottom:90px;display:flex;align-items:baseline;gap:28px;font-size:30px;color:rgba(255,255,255,.6)}
+.t-back .end b{font-family:var(--mono);font-weight:800;font-size:40px;color:var(--brass);letter-spacing:.1em}
+
+/* ---------- 小工具 ---------- */
+.stack{display:flex;flex-direction:column;justify-content:center;gap:var(--gap,64px);height:100%}
+.stack.spread{justify-content:space-between}
+.mx .ax,.cmp>div{position:relative}
+
+/* =====================================================================
+   11 變體：讓最容易「平淡」的三種頁有視覺主角
+   ===================================================================== */
+
+/* --- 數字頁＋小圖解槽：section 加 has-viz；每個 .n 的最後放一個 .viz（三選一，同一頁用同一種） ---
+   .viz.ratio  比例條：<div class="track"><i style="--to:40%"></i></div>（區間加 --from；刻度線 <s style="--at:60%"></s>）
+               可選 <div class="ends"><span>0</span><span>100%</span></div>、<div class="cap">一行說明</div>
+   .viz.pair   對照兩條：<div class="row"><span class="l">標籤</span><i style="--w:40%"></i><b>值</b></div>×2，重點那條加 .on
+   .viz.icons  圖示列：重複 <svg class="ico">…</svg>（≤12 個）；要畫幾十個用 .dots＋重複 <i></i>                         */
+.t-numbers.has-viz .nums{top:300px;height:520px}
+.t-numbers.has-viz .n .v{font-size:200px;margin-top:20px}
+.t-numbers.has-viz .n .v small{font-size:54px}
+.t-numbers.has-viz .n .d{margin-top:26px}
+.t-numbers.has-viz .gap{padding-top:130px}
+.t-numbers.has-viz .note{bottom:110px}
+.t-numbers.has-viz .viz{margin-top:auto;padding-top:24px;padding-right:24px}
+.t-numbers.has-viz .viz .cap{font-size:30px;line-height:1.4;margin-top:14px;color:rgba(255,255,255,.75)}
+.t-numbers.light.has-viz .viz .cap{color:var(--grey)}
+/* 比例條 */
+.t-numbers.has-viz .viz.ratio .track{position:relative;height:36px;border-radius:18px;background:rgba(255,255,255,.13)}
+.t-numbers.light.has-viz .viz.ratio .track{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.t-numbers.has-viz .viz.ratio .track i{position:absolute;top:0;bottom:0;left:var(--from,0%);width:calc(var(--to,0%) - var(--from,0%));min-width:12px;border-radius:18px;background:#fff}
+.t-numbers.light.has-viz .viz.ratio .track i{background:var(--ink)}
+.t-numbers.has-viz .n.hero .viz.ratio .track i{background:var(--brass)}
+.t-numbers.has-viz .viz.ratio .track s{position:absolute;top:-12px;bottom:-12px;left:var(--at,50%);width:6px;margin-left:-3px;border-radius:3px;background:var(--red)}
+.t-numbers.has-viz .viz.ratio .ends{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-weight:800;font-size:24px;color:var(--mute)}
+/* 對照兩條 */
+.t-numbers.has-viz .viz.pair .row{display:flex;flex-wrap:wrap;align-items:center;column-gap:18px;row-gap:6px}
+.t-numbers.has-viz .viz.pair .row+.row{margin-top:18px}
+.t-numbers.has-viz .viz.pair .l{flex:0 0 100%;font-size:28px;color:rgba(255,255,255,.75)}
+.t-numbers.light.has-viz .viz.pair .l{color:var(--grey)}
+.t-numbers.has-viz .viz.pair i{display:block;height:24px;width:calc(var(--w,50%) * .74);min-width:10px;border-radius:12px;background:rgba(255,255,255,.35)}
+.t-numbers.light.has-viz .viz.pair i{background:color-mix(in srgb,var(--ink) 25%,transparent)}
+.t-numbers.has-viz .viz.pair b{font-family:var(--head);font-weight:900;font-size:34px;white-space:nowrap}
+.t-numbers.has-viz .viz.pair .row.on i{background:var(--brass)}
+.t-numbers.has-viz .viz.pair .row.on b{color:var(--brass)}
+.t-numbers.light.has-viz .viz.pair .row.on b{color:var(--brassD)}
+/* 圖示列 */
+.t-numbers.has-viz .viz.icons .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.t-numbers.has-viz .viz.icons .ico{width:88px;height:88px;color:var(--brass)}
+.t-numbers.light.has-viz .viz.icons .ico{color:var(--brassD)}
+.t-numbers.has-viz .viz.icons.dots .row{gap:9px;max-width:460px}
+.t-numbers.has-viz .viz.icons.dots .row i{display:block;width:15px;height:15px;border-radius:50%;background:var(--brass)}
+
+/* --- 小結頁緊湊版：section 加 packed。每卡＝頭（圖示＋單元名）／帶走句（大字、置中撐滿）／一行例子（.ex，可省略）。不放單元號 --- */
+.t-summary.packed .cards{top:276px;height:480px}
+.t-summary.packed .card{padding:30px 32px 30px}
+.t-summary.packed .card .hd{display:flex;align-items:center;gap:16px}
+.t-summary.packed .card .hd .ico{width:58px;height:58px;margin:0}
+.t-summary.packed .card .hd .nm{font-size:32px;margin:0;color:var(--brass);line-height:1.2}
+.t-summary.packed.light .card .hd .nm{color:var(--brassD)}
+.t-summary.packed .card .s{margin:auto 0;padding:24px 0;font-family:var(--head);font-weight:900;font-size:44px;line-height:1.35;color:#fff}
+.t-summary.packed.light .card .s{color:var(--ink)}
+.t-summary.packed .card .ex{border-top:2px solid color-mix(in srgb,var(--brass) 40%,transparent);padding-top:18px;font-size:30px;line-height:1.4;color:rgba(255,255,255,.72)}
+.t-summary.packed.light .card .ex{color:var(--grey)}
+.t-summary.packed .cards:has(.card:nth-child(5)) .card{padding:28px 24px}
+.t-summary.packed .cards:has(.card:nth-child(5)) .card .hd .ico{width:48px;height:48px}
+.t-summary.packed .cards:has(.card:nth-child(5)) .card .hd .nm{font-size:30px}
+.t-summary.packed .cards:has(.card:nth-child(5)) .card .s{font-size:36px}
+.t-summary.packed .take{top:796px}
+
+/* --- 觀念頁右欄有圖變體（panelled 的 .panel 再加一個 class）：big-ico 大圖示＋一句／mflow 迷你流程三格／duo 兩欄並排或小對照 --- */
+.t-concept .panel.big-ico .disc{width:250px;height:250px;border-radius:50%;background:var(--ink2);border:3px solid color-mix(in srgb,var(--brass) 55%,transparent);display:flex;align-items:center;justify-content:center;margin:38px 0 40px}
+.t-concept .panel.big-ico .disc .ico{width:160px;height:160px;margin:0;color:var(--brass)}
+.t-concept .panel .say{font-family:var(--head);font-weight:900;font-size:46px;line-height:1.32}
+.t-concept .panel .say em{color:var(--brass)}
+.t-concept .panel .sub{font-size:32px;line-height:1.5;color:rgba(255,255,255,.75);margin-top:20px}
+.t-concept .panel .mflow{list-style:none;margin-top:44px}
+.t-concept .panel .mflow li{position:relative;display:flex;align-items:center;gap:28px}
+.t-concept .panel .mflow li+li{margin-top:58px}
+.t-concept .panel .mflow .dot{position:relative;flex:none;width:104px;height:104px;border-radius:50%;border:3px solid var(--brass);display:flex;align-items:center;justify-content:center;background:var(--ink)}
+.t-concept .panel .mflow .dot .ico{width:56px;height:56px;margin:0}
+.t-concept .panel .mflow li:not(:last-child) .dot::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:62px;margin-left:-1.5px;background:color-mix(in srgb,var(--brass) 55%,transparent)}
+.t-concept .panel .mflow b{display:block;font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25}
+.t-concept .panel .mflow span{display:block;font-size:30px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:4px}
+.t-concept .panel .duo{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.t-concept .panel .duo .c{background:rgba(255,255,255,.06);border-radius:20px;padding:40px 12px 38px;text-align:center;border-top:5px solid color-mix(in srgb,var(--brass) 60%,transparent)}
+.t-concept .panel .duo .c.on{border-top-color:var(--brass);background:color-mix(in srgb,var(--brass) 12%,transparent)}
+.t-concept .panel .duo .c .ico{width:132px;height:132px;margin:0 auto 26px;color:var(--brass)}
+.t-concept .panel .duo .c b{display:block;font-family:var(--head);font-weight:900;font-size:40px;line-height:1.25}
+.t-concept .panel .duo .c span{display:block;font-size:28px;line-height:1.45;color:rgba(255,255,255,.78);margin-top:12px}
+.t-concept .panel .duo .vs{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:var(--brass);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;font-size:24px;font-style:normal}
+.t-concept .panel .duo+.sub{margin-top:34px}
+
+/* =====================================================================
+   12 主圖形版的封面／封底（不用背景照片；有照片時改用 .bg）
+   ===================================================================== */
+.t-cover .dial{position:absolute;left:1250px;top:40px;width:800px;height:800px;color:var(--brass)}
+.t-cover .dial svg{width:100%;height:100%;display:block}
+.t-cover .needle{position:absolute;left:50%;top:50%;width:12px;height:29%;margin-left:-6px;border-radius:6px;background:var(--red);
+  transform-origin:50% 100%;transform:translateY(-100%) rotate(var(--a,0deg))}
+.t-cover .hub{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 12px var(--ink),0 0 0 16px var(--brass)}
+.t-cover .dial~.shade{background:linear-gradient(90deg,var(--ink) 0%,color-mix(in srgb,var(--ink) 70%,transparent) 42%,transparent 62%),linear-gradient(180deg,transparent 62%,var(--ink) 86%)}
+.t-back .dial{position:absolute;right:-300px;top:50%;width:1160px;height:1160px;margin-top:-580px;color:var(--brass);opacity:.32}
+.t-back .dial svg{width:100%;height:100%;display:block}
+/* 章節扉頁照片版的示意底（沒有照片時看版面用；正式稿換成 background-image:url(img/你的圖.jpg)） */
+.t-chapter .bgimg.demo{background:radial-gradient(circle at 72% 40%,color-mix(in srgb,var(--brass) 45%,transparent) 0 12%,transparent 34%),
+  repeating-linear-gradient(115deg,var(--ink2) 0 60px,var(--ink3) 60px 120px)}
+/* 深底版的流程頁小零件 */
+.dark .chip{background:var(--ink2);color:#fff}
+.dark .chips .lab{color:var(--brass)}
+.dark .loopback .pill{background:var(--ink);color:#fff}

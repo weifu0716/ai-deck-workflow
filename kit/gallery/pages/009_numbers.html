@@ -1,0 +1,24 @@
+<!--
+  頁型：數字頁（numbers）＋小圖解槽　畫面字數上限：135（不含頁腳）
+  什麼時候用：1～3 個關鍵數字。數字照原始資料，不換算、不湊整；只有一個數字時 section 加 class one（templates v3）。
+  可改的地方：.n 一格一個數字（.k 標籤｜.v 數字＋<small>單位｜.d 2 行說明｜.viz 小圖解槽）｜最重要的加 .hero｜.note 一句重點。
+  小圖解槽：section 加 has-viz，每格 .n 最後放一個 .viz，同一頁用同一種：
+    .viz.ratio 比例條（本頁：三個字級放在同一把尺上，最大值＝100%）｜.viz.pair 對照兩條（templates v5）｜.viz.icons 圖示列（templates v7）
+    比例條寬度＝數字÷最大值（只畫比例、畫面上不寫算出來的新數字）。數字之間不是先後關係時，.gap 留空。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-numbers dark has-viz" data-type="numbers" data-unit="一頁一件事" data-foot="一頁一件事">
+  <div class="eyebrow">一頁一件事｜字級底線</div>
+  <h2 class="title">放不下就拆頁，不縮字</h2>
+  <div class="nums">
+    <div class="n"><div class="k">任何字</div><div class="v">24<small>px</small></div><div class="d">頁碼、標籤<br>也算在內</div>
+      <div class="viz ratio"><div class="track"><i style="--to:19.4%"></i></div></div></div>
+    <div class="gap"></div>
+    <div class="n"><div class="k">一句話以上</div><div class="v">30<small>px</small></div><div class="d">內文、<br>解讀欄</div>
+      <div class="viz ratio"><div class="track"><i style="--to:24.2%"></i></div></div></div>
+    <div class="gap"></div>
+    <div class="n hero"><div class="k">大字觀念</div><div class="v">124<small>px</small></div><div class="d">一頁只有<br>這一句</div>
+      <div class="viz ratio"><div class="track"><i style="--to:100%"></i></div></div></div>
+  </div>
+  <div class="note"><b>qc 會量</b>　每個字都量到 px；太小就是 ✗，回頭拆頁或刪字。</div>
+</section>

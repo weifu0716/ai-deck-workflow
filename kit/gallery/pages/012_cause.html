@@ -1,0 +1,34 @@
+<!--
+  頁型：圖解＋解讀頁（diagram/cause）　畫面字數上限：200（不含頁腳）
+  什麼時候用：A、B、C 造成 D，最後變成 E 的因果鏈。
+  可改的地方：.cz 絕對座標：三個 .box.c（top 60/270/480）→ .box.mid → .box.res；連線在 svg.wires（座標同 1060×690）｜淺底版也可（section 改 light）。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-diagram dark side" data-type="diagram" data-chart="cause" data-unit="逐頁驗收" data-foot="逐頁驗收">
+  <div class="eyebrow">逐頁驗收｜為什麼一定要看</div>
+  <h2 class="title">沒逐頁看過就交，問題會在台上出現</h2>
+  <div class="area"><div class="cz">
+    <svg class="wires" viewBox="0 0 1060 690">
+      <defs><marker id="ah-cause" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--brass)"/></marker></defs>
+      <g fill="none" stroke-width="5" style="stroke:var(--brass)">
+        <path d="M360 150C420 150 410 350 458 350" marker-end="url(#ah-cause)"/>
+        <path d="M360 360H458" marker-end="url(#ah-cause)"/>
+        <path d="M360 570C420 570 410 370 458 370" marker-end="url(#ah-cause)"/>
+        <path d="M700 360H778" marker-end="url(#ah-cause)"/>
+      </g>
+    </svg>
+    <div class="lab" style="left:0;top:0">交出去才被發現的三種問題</div>
+    <div class="box c" style="top:60px"><i class="badge abs" style="left:-14px;top:-14px">1</i><b>字太小</b><span>後排看不清楚</span></div>
+    <div class="box c" style="top:270px"><b>整份一個樣子</b><span>翻到第十頁就想睡</span></div>
+    <div class="box c" style="top:480px"><b>圖文對不上</b><span>①②③ 指錯地方</span></div>
+    <div class="box mid" style="top:255px;height:210px"><i class="badge abs ink" style="left:-14px;top:-14px">2</i><b>觀眾分心</b><span>開始滑手機</span></div>
+    <div class="box res" style="top:230px;height:260px"><i class="badge abs red" style="left:-14px;top:-14px">3</i><b>訊息沒傳到</b><span>內容都對，<br>卻沒被記住</span></div>
+  </div></div>
+  <div class="read">
+    <h3>怎麼看這張圖</h3>
+    <div class="pt"><i class="badge">1</i><div>左邊三種問題，<br>第三種只有人看得出來。</div></div>
+    <div class="pt"><i class="badge">2</i><div>任何一種出現，<br>觀眾就分心。</div></div>
+    <div class="pt"><i class="badge">3</i><div>最後白做：<br>內容對，卻沒被記住。</div></div>
+    <div class="so"><b>所以呢</b>交件前從最終 PDF 轉圖，<br>一頁一頁看。</div>
+  </div>
+</section>

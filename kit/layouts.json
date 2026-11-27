@@ -1,0 +1,77 @@
+{
+ "_說明": "頁型庫的機器可讀版：qc.mjs 用 max（畫面字數上限，不含頁腳）與 gap（最大同色空白矩形佔全頁比例，超過就警告）。改上限要同步改 README.md 的頁型表。",
+ "types": {
+  "cover": {
+   "name": "封面",
+   "max": 100,
+   "gap": 0.4
+  },
+  "chapter": {
+   "name": "章節扉頁",
+   "max": 70,
+   "gap": 0.4
+  },
+  "concept": {
+   "name": "大字觀念頁",
+   "max": 120,
+   "gap": 0.3
+  },
+  "diagram": {
+   "name": "圖解＋解讀頁",
+   "max": 240,
+   "gap": 0.16,
+   "charts": {
+    "flow": {
+     "name": "流程",
+     "max": 200
+    },
+    "compare": {
+     "name": "對照",
+     "max": 260
+    },
+    "matrix": {
+     "name": "矩陣",
+     "max": 200
+    },
+    "cause": {
+     "name": "因果",
+     "max": 200
+    },
+    "bar": {
+     "name": "長條比例",
+     "max": 200
+    }
+   }
+  },
+  "case": {
+   "name": "案例故事頁",
+   "max": 160,
+   "gap": 0.18
+  },
+  "numbers": {
+   "name": "數字頁",
+   "max": 135,
+   "gap": 0.22
+  },
+  "quote": {
+   "name": "引言／金句頁",
+   "max": 80,
+   "gap": 0.4
+  },
+  "beforeafter": {
+   "name": "前後對照頁",
+   "max": 140,
+   "gap": 0.2
+  },
+  "summary": {
+   "name": "本章小結頁",
+   "max": 170,
+   "gap": 0.2
+  },
+  "back": {
+   "name": "封底",
+   "max": 70,
+   "gap": 0.4
+  }
+ }
+}

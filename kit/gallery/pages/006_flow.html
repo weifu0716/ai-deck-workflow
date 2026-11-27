@@ -1,0 +1,30 @@
+<!--
+  頁型：圖解＋解讀頁（diagram/flow）　畫面字數上限：200（不含頁腳）
+  什麼時候用：有先後順序的步驟（3～4 步），會循環就加 .loopback。深底淺底都可以。
+  可改的地方：.flow 內 .node＋.arr 交錯（3 個 node 時 .loopback --inset:155px；4 個 node 改 --inset:108px，span 變 ≤2 行×5 字）｜node：badge＋圖示＋b ≤4 字＋span ≤3 行×8 字｜下方 .chips 放補充分類。
+  通用：section 寫 dark/light、data-type、data-unit（單元名）、data-foot（頁腳文字）；頁碼由 build 自動加。
+-->
+<section class="slide t-diagram dark side" data-type="diagram" data-chart="flow" data-unit="看長度" data-foot="看長度">
+  <div class="eyebrow">看長度｜大份的做法</div>
+  <h2 class="title">大份：一章一個子對話，三棒接力</h2>
+  <div class="area"><div class="stack">
+    <div>
+      <div class="flow">
+        <div class="node"><i class="badge">1</i><svg class="ico"><use href="#i-pencil"/></svg><b>排版</b><span>照分鏡排，<br>qc 清零</span></div>
+        <div class="arr"><svg viewBox="0 0 46 40"><path d="M3 20h36M24 5l15 15-15 15" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="node"><i class="badge">2</i><svg class="ico"><use href="#i-eye"/></svg><b>審稿</b><span>只看不改，<br>寫修改單</span></div>
+        <div class="arr"><svg viewBox="0 0 46 40"><path d="M3 20h36M24 5l15 15-15 15" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="node"><i class="badge">3</i><svg class="ico"><use href="#i-check"/></svg><b>修稿</b><span>照單修好，<br>再跑一次 qc</span></div>
+      </div>
+      <div class="loopback" style="--inset:155px"><span class="pill">下一章照做</span></div>
+    </div>
+    <div class="chips"><span class="lab">用哪個模型</span><span class="chip"><b>排版</b>　Sonnet</span><span class="chip"><b>審稿</b>　Opus</span><span class="chip"><b>修稿</b>　Sonnet</span></div>
+  </div></div>
+  <div class="read">
+    <h3>怎麼看這張圖</h3>
+    <div class="pt"><i class="badge">1</i><div>排版用 Sonnet 量產，<br>一章一個對話。</div></div>
+    <div class="pt"><i class="badge">2</i><div>審稿換 Opus，<br>只寫「哪頁、怎麼改」。</div></div>
+    <div class="pt"><i class="badge">3</i><div>回報寫進檔案，<br>總控只看回報和縮圖。</div></div>
+    <div class="so"><b>所以呢</b>頭尾用強模型、中間量產，<br>品質不會跑掉。</div>
+  </div>
+</section>
