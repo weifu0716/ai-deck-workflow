@@ -8,6 +8,10 @@
 
 希望對也在用 AI 做簡報的人有幫助。
 
+**50 秒看懂這套方法** → [看介紹影片（docs/intro.mp4）](docs/intro.mp4)
+
+<a href="docs/intro.mp4"><img src="docs/intro_poster.png" width="240" alt="介紹影片：點開看"></a>
+
 ## 最重要的是心法，工具是其次
 
 這套東西真正有用的是下面這條路。出檔工具只是讓它做起來比較快，換別的工具照樣適用：
