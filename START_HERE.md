@@ -9,7 +9,7 @@
 
 ## 2. 安裝 skill
 
-把 `<REPO>/skill/做簡報/` 整個資料夾複製到使用者的 Claude Code skills 資料夾，並寫入 repo 路徑：
+把 `<REPO>/skill/做簡報/` 整個資料夾複製到使用者的 skills 資料夾（Claude Code 和 Codex 都適用，位置不同見下），並寫入 repo 路徑：
 
 - **Mac／Linux**
   ```bash
@@ -23,6 +23,8 @@
   Copy-Item -Recurse -Force "<REPO>\skill\做簡報" "$HOME\.claude\skills\"
   Set-Content -Encoding utf8 "$HOME\.claude\skills\做簡報\KIT_PATH.txt" "<REPO>"
   ```
+
+- **如果你是 Codex**：skills 資料夾是 `~/.agents/skills/`（Windows：`$HOME\.agents\skills\`），把上面指令裡的 `.claude` 換成 `.agents` 即可，`KIT_PATH.txt` 一樣要寫。
 
 已經有同名資料夾時，先告訴使用者「要更新成這個版本」再覆蓋。
 
@@ -75,7 +77,7 @@ npx playwright install chromium
 
 ## 5. 開工
 
-環境通了，就照 skill 開始：讀 `~/.claude/skills/做簡報/SKILL.md`，從 **Step 0** 開始問使用者三個先決（給誰看、交付格式、圖怎麼來）。
+環境通了，就照 skill 開始：讀剛裝好的 `做簡報/SKILL.md`（Claude Code 在 `~/.claude/skills/`、Codex 在 `~/.agents/skills/`），從 **Step 0** 開始問使用者三個先決（給誰看、交付格式、圖怎麼來）。
 
 - 「圖怎麼來」那一步，三條路（Codex CLI／OpenAI API／無圖風格）都能做到交付；使用者沒有任何付費工具也可以直接選無圖風格開始。
 - 以後使用者只要說「做簡報」，Claude Code 就會自動用這個 skill，不用再給這個檔。
